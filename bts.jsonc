@@ -1,0 +1,31 @@
+// Better-T-Stack project metadata
+//
+// Keep this file to use the `add` command.
+// Add addons: pnpm dlx create-better-t-stack@latest add
+//
+// Docs: https://better-t-stack.dev/docs
+// Stack Builder: https://better-t-stack.dev/new
+
+{
+  "$schema": "https://r2.better-t-stack.dev/schema.json",
+  "version": "3.49.3",
+  "createdAt": "2026-12-04T11:03:12.744Z",
+  "reproducibleCommand": "pnpm create better-t-stack@latest my_rupee_book --frontend next --backend hono --runtime workers --database postgres --orm prisma --api orpc --auth better-auth --payments none --addons turborepo biome husky --examples none --db-setup neon --manual-db --web-deploy cloudflare --server-deploy cloudflare --no-git --package-manager pnpm --no-install",
+  "dbSetupOptions": {
+    "mode": "manual",
+  },
+  "database": "postgres",
+  "orm": "prisma",
+  "backend": "hono",
+  "runtime": "workers",
+  "frontend": ["next"],
+  "addons": ["turborepo", "biome", "husky"],
+  "examples": [],
+  "auth": "better-auth",
+  "payments": "none",
+  "packageManager": "pnpm",
+  "dbSetup": "neon",
+  "api": "orpc",
+  "webDeploy": "cloudflare",
+  "serverDeploy": "cloudflare",
+}

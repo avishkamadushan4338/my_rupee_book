@@ -1,18 +1,46 @@
 {
-  "name": "my-rupee-book",
-  "private": true,
-  "packageManager": "pnpm@9.15.0",
-  "engines": { "node": ">=20" },
-  "scripts": {
-    "dev": "pnpm --parallel --filter web --filter api dev",
-    "build": "pnpm -r build",
-    "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "format": "prettier --write ."
-  },
-  "devDependencies": {
-    "prettier": "^3.3.0",
-    "typescript": "^5.6.0"
-  }
+	"name": "my_rupee_book",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"type": "module",
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"check-types": "turbo run check-types",
+		"dev:web": "turbo run dev:bare -F web --",
+		"dev:server": "turbo run dev:bare -F hono --",
+		"db:push": "turbo run db:push -F @my_rupee_book/db --",
+		"db:studio": "turbo run db:studio -F @my_rupee_book/db --",
+		"db:generate": "turbo run db:generate -F @my_rupee_book/db --",
+		"db:migrate": "turbo run db:migrate -F @my_rupee_book/db --",
+		"deploy": "turbo run deploy -F @my_rupee_book/infra --",
+		"destroy": "turbo run destroy -F @my_rupee_book/infra --",
+		"env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+		"postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
+		"check": "biome check --write .",
+		"prepare": "husky"
+	},
+	"dependencies": {
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.7",
+		"@cloudflare/workers-types": "catalog:",
+		"@my_rupee_book/config": "workspace:*",
+		"@types/node": "catalog:",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.6.0",
+		"turbo": "^2.11.11",
+		"typescript": "catalog:",
+		"varlock": "catalog:"
+	},
+	"lint-staged": {
+		"*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}": [
+			"biome check --write ."
+		]
+	},
+	"packageManager": "pnpm@10.28.0"
 }

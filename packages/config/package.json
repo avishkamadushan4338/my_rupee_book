@@ -1,6 +1,5 @@
 {
-  "name": "@rupee-book/config",
-  "version": "0.0.0",
-  "private": true,
-  "files": ["tsconfig.base.json", "eslint.config.mjs"]
+	"name": "@my_rupee_book/config",
+	"version": "0.0.0",
+	"private": true
 }

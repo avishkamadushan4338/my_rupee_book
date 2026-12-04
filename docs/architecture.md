@@ -1,11 +1,21 @@
 # Architecture
 
-Modular monolith: a Next.js web app and one NestJS API, served from the same origin by Nginx
-(`/` → web, `/api/v1` → api). PostgreSQL + Prisma for data, Redis + BullMQ for background jobs.
+Scaffolded with [Better-T-Stack](https://better-t-stack.dev/) and deployed with
+[Alchemy](https://alchemy.run/getting-started/) to Cloudflare.
 
-Key rules:
-- All figures come from the `finance-engine` module; the AI only explains them.
-- Every query is scoped to the session user.
-- Money is `NUMERIC(19,4)` in the database and decimal strings in JSON.
+| Layer          | Choice                                                                         |
+| -------------- | ------------------------------------------------------------------------------ |
+| Web            | Next.js (OpenNext on Cloudflare Workers), Tailwind, shadcn/ui (`packages/ui`)  |
+| Server         | Hono on Cloudflare Workers (`apps/server`)                                     |
+| API            | oRPC, end-to-end typed, OpenAPI reference at `/api-reference` (`packages/api`) |
+| Auth           | Better Auth (`packages/auth`)                                                  |
+| Database       | PostgreSQL on Neon, Prisma ORM (`packages/db`)                                 |
+| Infrastructure | Alchemy (`packages/infra/alchemy.run.ts`)                                      |
+| Tooling        | pnpm workspaces, Turborepo, Biome, Husky                                       |
 
-Full detail: *Project Documentation & Developer Guide*, Sections 6–12.
+Rules carried over from the Project Documentation & Developer Guide:
+
+- All figures come from `packages/api/src/finance-engine`; the AI only explains them.
+- Every procedure that touches financial data is a `protectedProcedure`, and the user ID
+  always comes from the session.
+- Money is `NUMERIC(19,4)` in the database and a decimal string in the API.

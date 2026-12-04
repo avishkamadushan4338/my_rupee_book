@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema.json",
+	"style": "base-lyra",
+	"rsc": true,
+	"tsx": true,
+	"tailwind": {
+		"config": "",
+		"css": "src/styles/globals.css",
+		"baseColor": "neutral",
+		"cssVariables": true,
+		"prefix": ""
+	},
+	"iconLibrary": "lucide",
+	"aliases": {
+		"components": "@my_rupee_book/ui/components",
+		"utils": "@my_rupee_book/ui/lib/utils",
+		"hooks": "@my_rupee_book/ui/hooks",
+		"lib": "@my_rupee_book/ui/lib",
+		"ui": "@my_rupee_book/ui/components"
+	},
+	"menuColor": "default",
+	"menuAccent": "subtle",
+	"registries": {}
+}
