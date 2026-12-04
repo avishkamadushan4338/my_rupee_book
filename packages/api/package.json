@@ -1,0 +1,26 @@
+{
+	"name": "@my_rupee_book/api",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./*": "./src/*.ts"
+	},
+	"scripts": {
+		"build": "tsc -b",
+		"check-types": "tsc -b"
+	},
+	"dependencies": {
+		"@my_rupee_book/auth": "workspace:*",
+		"@my_rupee_book/db": "workspace:*",
+		"@orpc/client": "catalog:",
+		"@orpc/openapi": "catalog:",
+		"@orpc/server": "catalog:",
+		"@orpc/zod": "catalog:",
+		"decimal.js": "^10.6.0",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@my_rupee_book/config": "workspace:*",
+		"typescript": "catalog:"
+	}
+}
