@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+/* Design tokens (Section 11.1) */
+@theme {
+  --color-background: #f7faf8;
+  --color-card: #ffffff;
+  --color-emerald: #087a55;
+  --color-deep-green: #064e3b;
+  --color-mint: #e6f5ee;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-background);
+  font-family: var(--font-sans);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}

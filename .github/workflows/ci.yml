@@ -1,0 +1,41 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: finwise, POSTGRES_PASSWORD: test, POSTGRES_DB: finwise }
+        ports: ["5432:5432"]
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL: postgresql://finwise:test@localhost:5432/finwise
+      REDIS_URL: redis://localhost:6379
+    steps:
+      # This repository uses Git's SHA-256 object format, which actions/checkout
+      # does not support (it initialises a SHA-1 repo), so check out manually.
+      - name: Checkout (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          git fetch --depth=1 origin "${{ github.ref }}"
+          git checkout --detach FETCH_HEAD
+          git log -1 --format='Checked out %H'
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter api exec prisma generate
+      - run: pnpm lint && pnpm typecheck
+      - run: pnpm --filter api exec prisma migrate deploy
+      - run: pnpm test
+      - run: pnpm build
