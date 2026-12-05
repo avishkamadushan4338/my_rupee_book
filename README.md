@@ -12,7 +12,10 @@ Scaffolded with [Better-T-Stack](https://better-t-stack.dev/) and deployed to Cl
 - **Auth:** Better Auth
 - **Database:** PostgreSQL (Neon) with Prisma
 - **Infrastructure:** Alchemy
+- **Background jobs:** Cloudflare Queues + Cron Triggers
 - **Tooling:** pnpm, Turborepo, Biome, Husky
+
+Why each choice was made, plus the AI cost policy: [docs/decisions.md](docs/decisions.md).
 
 ## Project structure
 
