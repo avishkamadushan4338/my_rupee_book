@@ -16,7 +16,7 @@ export const server = Cloudflare.Worker("server", {
 		BETTER_AUTH_URL: Cloudflare.Worker.URL,
 	},
 	dev: {
-		port: 3000,
+		port: 3002,
 	},
 });
 
