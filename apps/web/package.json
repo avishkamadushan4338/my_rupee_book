@@ -12,6 +12,7 @@
 	},
 	"dependencies": {
 		"@my_rupee_book/api": "workspace:*",
+		"@my_rupee_book/shared": "workspace:*",
 		"@my_rupee_book/ui": "workspace:*",
 		"@opennextjs/cloudflare": "^1.20.17",
 		"@orpc/client": "catalog:",

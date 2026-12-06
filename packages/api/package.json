@@ -12,6 +12,7 @@
 	"dependencies": {
 		"@my_rupee_book/auth": "workspace:*",
 		"@my_rupee_book/db": "workspace:*",
+		"@my_rupee_book/shared": "workspace:*",
 		"@orpc/client": "catalog:",
 		"@orpc/openapi": "catalog:",
 		"@orpc/server": "catalog:",

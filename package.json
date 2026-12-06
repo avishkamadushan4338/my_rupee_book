@@ -21,6 +21,9 @@
 		"env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
 		"postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./apps/server/ && varlock codegen --path ./packages/db/",
 		"check": "biome check --write .",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"typecheck": "turbo run check-types",
 		"prepare": "husky"
 	},
 	"dependencies": {
@@ -39,7 +42,7 @@
 	},
 	"lint-staged": {
 		"*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}": [
-			"biome check --write ."
+			"biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
 		]
 	},
 	"packageManager": "pnpm@10.28.0"

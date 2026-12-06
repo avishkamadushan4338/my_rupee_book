@@ -13,6 +13,7 @@ Scaffolded with [Better-T-Stack](https://better-t-stack.dev/) and deployed with
 | Background jobs | Cloudflare Queues + Cron Triggers (replaces Redis/BullMQ)                      |
 | Infrastructure  | Alchemy (`packages/infra/alchemy.run.ts`)                                      |
 | Tooling         | pnpm workspaces, Turborepo, Biome, Husky                                       |
+| Shared code     | Zod schemas, types and constants (`packages/shared`), used by web and API      |
 
 Every choice and its reason is in [decisions.md](decisions.md) (KAN-19).
 
