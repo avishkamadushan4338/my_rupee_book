@@ -36,10 +36,20 @@ my_rupee_book/
 │   ├── auth/                # Better Auth configuration
 │   ├── db/                  # Prisma schema (auth.prisma, finance.prisma) and client
 │   ├── infra/               # alchemy.run.ts (Cloudflare deployment)
+│   ├── shared/              # Zod schemas, types and constants used by web and server
 │   ├── ui/                  # shared shadcn/ui components and design tokens
-│   └── config/              # shared TypeScript config
+│   └── config/              # shared TypeScript config (strict preset)
 ├── docs/
 └── .github/workflows/ci.yml
+```
+
+The skeleton was generated with this Better-T-Stack command (also stored in `bts.jsonc`):
+
+```bash
+pnpm create better-t-stack@latest my_rupee_book --frontend next --backend hono --runtime workers \
+  --database postgres --orm prisma --api orpc --auth better-auth --payments none \
+  --addons turborepo biome husky --examples none --db-setup neon --manual-db \
+  --web-deploy cloudflare --server-deploy cloudflare --no-git --package-manager pnpm --no-install
 ```
 
 ## Getting started
@@ -73,6 +83,8 @@ pnpm run db:push       # apply the schema to your database
 pnpm run dev           # web on http://localhost:3001, API on http://localhost:3000
 ```
 
+Check it is running: http://localhost:3001 shows the web app and http://localhost:3000 returns `OK`.
+
 API reference: http://localhost:3000/api-reference
 
 ## Deployment (Alchemy + Cloudflare)
@@ -90,7 +102,30 @@ After the first deploy, set `CORS_ORIGIN` in `apps/server/.env` to the deployed 
 | ----------------------------------------------- | -------------------------- |
 | `pnpm run dev`                                  | Start web and server       |
 | `pnpm run build`                                | Build all apps             |
-| `pnpm run check-types`                          | Type-check every package   |
+| `pnpm run typecheck` / `check-types`            | Type-check every package   |
+| `pnpm run lint`                                 | Lint with Biome            |
+| `pnpm run format`                               | Format with Biome          |
 | `pnpm run check`                                | Format and lint with Biome |
 | `pnpm run db:push` / `db:migrate` / `db:studio` | Database tasks             |
 | `pnpm run deploy` / `destroy`                   | Alchemy deployment         |
+
+## Code quality
+
+- TypeScript runs in strict mode with `noUncheckedIndexedAccess` in every package
+  (`packages/config/tsconfig.base.json`).
+- Biome lints and formats the code. `any`, unused variables and unused imports are errors.
+- A Husky pre-commit hook runs Biome on the staged files through lint-staged. It fixes what it
+  can (formatting, import order) and blocks the commit if errors remain.
+- CI (`.github/workflows/ci.yml`) runs Biome, type checks and the build on every push and pull request.
+
+## Git workflow
+
+| Item       | Rule                                                                                         |
+| ---------- | -------------------------------------------------------------------------------------------- |
+| Branches   | `feature/<short-name>` or `fix/<short-name>`, e.g. `feature/kan-21-mrb-setup-02-db`          |
+| Commits    | [Conventional Commits](https://www.conventionalcommits.org/), e.g. `feat(wallets): add CRUD` |
+| Merging    | Pull request into `main`, CI green, ticket acceptance criteria met                           |
+| Ticket IDs | Put the Jira key and MRB ID in the branch name or PR title, e.g. `KAN-20 MRB-SETUP-01`       |
+
+Commit types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`.
+Use the feature area as the scope (`auth`, `wallets`, `transactions`, `finance-engine`, ...).
